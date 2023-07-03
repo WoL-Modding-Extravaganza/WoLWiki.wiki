@@ -1,11 +1,13 @@
 The very basics.
 
 ## What you'll need
+
 - Wizard of Legend
 - [Visual Studio Community](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16)
 - Any knowledge of c# (or even just willingness to learn)
 
 ## Building the mod
+
 We're going to start with a simple template for you to be able to start modding and build an example mod. 
 
 ### Let's do it baybee
@@ -21,22 +23,17 @@ And we're good! The you have just built the mod. You can now add the mod to your
 6. In game, press F1 and F2 to zoom in/out the camera, and if you have a second controller handy, go into coop mode and run around freely.
 
 ## Alright what's going on
+
 Let's take a deeper look at this project so know just what's needed to make a mod.
 
 ### The Project Environment
-(Under Construction)  
-If you've downloaded the template repo, you should be clear to open the project and skip to the next section. it's a working project environment you can use to create a mod.  
-To make your own project from scratch, quick and dirty guide is:  
-- open Visual Studio Community
-- create a new Class Library (c#)
-- grab the `/lib/` folder from this repo and place it in your project directory
-- in the project, [add reference](https://docs.microsoft.com/en-us/visualstudio/ide/managing-references-in-a-project?view=vs-2019) to all the dlls in the `/lib/` folder
-- as well, make sure you grab the [ModAccess.cs](https://github.com/WoL-Modding-Extravaganza/Plugin-Example-Guide/blob/main/WolModExample/ModAccess.cs) script and place that in your project.
-- take a look at [WolModExamplePlugin.cs](https://github.com/WoL-Modding-Extravaganza/Plugin-Example-Guide/blob/main/WolModExample/WolModExamplePlugin.cs), and use that as a basis in your new c# class. Main three things to copy over are the `BepInPlugin` attribute in brackets, the class `public class myclass : BaseUnityPlugin`, and the function `void Awake` within it.
+
+If you've downloaded the template repo, you should be clear to open the project and skip to the next section. It's a working project environment you can use to create a mod.  
+To know how to set up a project from scratch, [Follow this guide](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Mod-Creation:-The-Project-Environment).
 
 ### BaseUnityPlugin
 
-(Also Under Construction)  
+(Under Construction)  
 Take a look at the [WolModExamplePlugin.cs](https://github.com/WoL-Modding-Extravaganza/Plugin-Example-Guide/blob/main/WolModExample/WolModExamplePlugin.cs) file and at the top, read the `BepInPlugin Notes` and the `BaseUnityPlugin Notes`.  
 
 ## The Code
