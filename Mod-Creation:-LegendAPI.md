@@ -6,4 +6,4 @@ With it, you can easily create custom
 - Elements
 - Music
 
-An tutorial on custom Relics and Robes can be found [here](https://github.com/7trail/LegendAPI-Tutorial)
+A tutorial on custom Relics and Robes can be found [here](https://github.com/7trail/LegendAPI-Tutorial)
