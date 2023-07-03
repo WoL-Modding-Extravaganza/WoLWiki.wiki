@@ -2,5 +2,5 @@
 <details>
   <summary>Mod Creation</summary>
   
-  [First Mod](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Mod-Creation:-First-Mod)
+  - [First Mod](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Mod-Creation:-First-Mod)
 </details>
