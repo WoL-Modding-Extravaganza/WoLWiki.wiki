@@ -95,6 +95,6 @@ I believe that should get you started? Go forth and do amazing things!
 Take a look at the overly commented `CameraModPlugin.cs` and see if you can follow what's going on.  
 Absolutely get [dnSpy](https://risk-of-thunder.github.io/R2Wiki/Mod-Creation/C%23-Programming/Code-Analysis/) if you haven't, so you can [look at the game's code](https://risk-of-thunder.github.io/R2Wiki/Mod-Creation/C%23-Programming/Code-Analysis/). (link stolen from ror2 modding wiki (but applies here of course))  
 
-If you have any questions go ahead and ask in the [Wizard of Legend discord](https://discord.gg/wizardoflegend) (#modding-extravaganza) and/or ping TheTimesweeper#5727 he craves attention.
+If you have any questions go ahead and ask in the [Wizard of Legend discord](https://discord.gg/wizardoflegend) (#modding-extravaganza) and/or ping thetimesweeper he craves attention.
 
-Also of course give any and all feedback on this guide will be very appreciated. Thanks thanks have a lovely evening c:
+Also of course any and all feedback on this guide will be very appreciated. Thanks thanks have a lovely evening c:
