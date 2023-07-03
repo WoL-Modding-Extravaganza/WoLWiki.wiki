@@ -1,16 +1,16 @@
 The very basics.
 
-## What you'll need
+# What you'll need
 
 - Wizard of Legend
 - [Visual Studio Community](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16)
 - Any knowledge of c# (or even just willingness to learn)
 
-## Building the mod
+# Building the mod
 
 We're going to start with a simple template for you to be able to start modding and build an example mod. 
 
-### Let's do it baybee
+## Let's do it baybee
 
 1. [Download or clone this repo](https://github.com/WoL-Modding-Extravaganza/Plugin-Example-Guide) anywhere on your computer.
 2. Open the WolModExample.csproj in visual studio (now's the time to download it if you don't have it).
@@ -22,25 +22,25 @@ And we're good! The you have just built the mod. You can now add the mod to your
 5. Add that to your `BepInEx/plugins` folder and you can run the game with the mod.
 6. In game, press F1 and F2 to zoom in/out the camera, and if you have a second controller handy, go into coop mode and run around freely.
 
-## Alright what's going on
+# Alright what's going on
 
 Let's take a deeper look at this project so know just what's needed to make a mod.
 
-### The Project Environment
+## The Project Environment
 
-If you've downloaded the template repo, you should be clear to open the project and skip to the next section. It's a working project environment you can use to create a mod.  
-To know how to set up a project from scratch, [Follow this guide](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Mod-Creation:-The-Project-Environment).
+- If you've downloaded the template repo, you should be clear to open the project and skip to the next section. It's a working project environment you can use to create a mod.  
+- To know how to set up a project from scratch, [Follow this guide](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Mod-Creation:-The-Project-Environment).
 
-### BaseUnityPlugin
+## BaseUnityPlugin
 
 (Under Construction)  
-Take a look at the [WolModExamplePlugin.cs](https://github.com/WoL-Modding-Extravaganza/Plugin-Example-Guide/blob/main/WolModExample/WolModExamplePlugin.cs) file and at the top, read the `BepInPlugin Notes` and the `BaseUnityPlugin Notes`.  
+For now, you can take a look at the [WolModExamplePlugin.cs](https://github.com/WoL-Modding-Extravaganza/Plugin-Example-Guide/blob/main/WolModExample/WolModExamplePlugin.cs) file, and at the top, read the `BepInPlugin Notes` and the `BaseUnityPlugin Notes`.  
 
-## The Code
+# The Code
 
 There are two main ways to write code in a bepin plugin. MMHooks, and HarmonyPatches. For simplicity, I'll just be going over MMHook here. You can read more about Harmony [here](https://github.com/BepInEx/HarmonyX/wiki/Basic-usage)
 
-### MMHook
+## MMHook
 
 Hooks are a powerful tool that lets us write code that executes alongside the code of the game.  
 To create a hook, it looks something like this:
@@ -87,9 +87,9 @@ private void CameraController_Awake(On.CameraController.orig_Awake orig, CameraC
 	//now we can run really far from each other!
 }
 ```
-I believe that should get you started? Go forth and do amazing things!
+### I believe that should get you started? Go forth and do amazing things!
 
-Take a look at the overly commented `CameraModPlugin.cs` and see if you can follow what's going on.  
+Take a look at the overly commented `WolModExamplePlugin.cs` and see if you can follow what's going on.  
 Absolutely get [dnSpy](https://risk-of-thunder.github.io/R2Wiki/Mod-Creation/C%23-Programming/Code-Analysis/) if you haven't, so you can [look at the game's code](https://risk-of-thunder.github.io/R2Wiki/Mod-Creation/C%23-Programming/Code-Analysis/). (link stolen from ror2 modding wiki (but applies here of course))  
 
 If you have any questions go ahead and ask in the [Wizard of Legend discord](https://discord.gg/wizardoflegend) (#modding-extravaganza) and/or ping `thetimesweeper` he craves attention.
