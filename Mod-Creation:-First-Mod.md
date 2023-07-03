@@ -32,12 +32,12 @@ To make your own project from scratch, quick and dirty guide is:
 - grab the `/lib/` folder from this repo and place it in your project directory
 - in the project, [add reference](https://docs.microsoft.com/en-us/visualstudio/ide/managing-references-in-a-project?view=vs-2019) to all the dlls in the `/lib/` folder
 - as well, make sure you grab the [ModAccess.cs](https://github.com/WoL-Modding-Extravaganza/Plugin-Example-Guide/blob/main/WolModExample/ModAccess.cs) script and place that in your project.
-- take a look at [CameraModPlugin.cs](https://github.com/WoL-Modding-Extravaganza/Plugin-Example-Guide/blob/main/WolModExample/CameraModPlugin.cs), and use that as a basis in your new c# class. Main three things to copy over are the `BepInPlugin` attribute in brackets, the class `public class myclass : BaseUnityPlugin`, and the function `void Awake` within it.
+- take a look at [WolModExamplePlugin.cs](https://github.com/WoL-Modding-Extravaganza/Plugin-Example-Guide/blob/main/WolModExample/WolModExamplePlugin.cs), and use that as a basis in your new c# class. Main three things to copy over are the `BepInPlugin` attribute in brackets, the class `public class myclass : BaseUnityPlugin`, and the function `void Awake` within it.
 
 ### BaseUnityPlugin
 
 (Also Under Construction)  
-Take a look at the [CameraModPlugin.cs](https://github.com/WoL-Modding-Extravaganza/Plugin-Example-Guide/blob/main/WolModExample/CameraModPlugin.cs) file and at the top, read the `BepInPlugin Notes` and the `BaseUnityPlugin Notes`.  
+Take a look at the [WolModExamplePlugin.cs](https://github.com/WoL-Modding-Extravaganza/Plugin-Example-Guide/blob/main/WolModExample/WolModExamplePlugin.cs) file and at the top, read the `BepInPlugin Notes` and the `BaseUnityPlugin Notes`.  
 
 ## The Code
 
