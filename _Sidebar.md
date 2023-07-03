@@ -1,6 +1,6 @@
 # Navigate
 <details>
-  <summary>Mod Basics</summary>
+  <summary>Mod Creation</summary>
   
   - [First Mod](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Mod-Creation:-First-Mod)
   - [The Project Environment](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Mod-Creation:-The-Project-Environment)
