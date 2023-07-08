@@ -1,5 +1,5 @@
 # Creating a Robe (Outfit)
-If you've skipped to this page and don't know how to make a mod, you'll want to do that first lol
+If you've skipped to this page and don't know how to make a mod, [you'll want to do that first lol](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Mod-Creation:-First-Mod)
 
 For this mod, we will be using LegendAPI to streamline mod creation.
 You'll want to [add LegendAPI to your references]()
