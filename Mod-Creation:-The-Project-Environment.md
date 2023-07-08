@@ -64,9 +64,10 @@ This is where basic knowledge of classes, functions, and attributes in C# will c
 - Make this class inherit from `BaseUnityPlugin` and add the `BepInPlugin` attribute like this:
 ```csharp
 [BepInPlugin("CoolAuthorName.CoolModName", "Cool Mod Name", "0.1.0")]
-public class MyCoolModPlugin: BaseUnityPlugin {
-
-    void Awake() {
+public class MyCoolModPlugin: BaseUnityPlugin 
+{
+    void Awake() 
+    {
 
     }
 }
