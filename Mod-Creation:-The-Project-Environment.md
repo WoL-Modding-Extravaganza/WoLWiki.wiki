@@ -8,31 +8,42 @@ This guide will go over how to start a new mod for Wizard of Legend from scratch
 1. Start Visual Studio, and create a C# Class Library (.NET Framework) 
 2. Choose the `Project name` you wish, the `Location` you wish
 3. For `Framework`, choose `.NET Framework 3.5`.
-4. You're well on your way! Optionally, if you plan to upload this to a git repo, download a [.gitignore](https://github.com/github/gitignore/blob/master/VisualStudio.gitignore) for visual studio and place it in your project folder
+4. You're well on your way! Optionally, if you plan to upload this to a git repo, download a [.gitignore](https://github.com/github/gitignore/blob/master/VisualStudio.gitignore) for visual studio and place it in your solution folder
 
 # Adding the Necessary Project References
-If you want to skip this section, [download the lib folder here](https://github.com/WoL-Modding-Extravaganza/Plugin-Example-Guide/tree/main/WolModExample). All the necessary references should be ready to go.  
+## 0. Skipping this section
+You can simply [download the lib folder here](https://github.com/WoL-Modding-Extravaganza/Plugin-Example-Guide/tree/main/WolModExample) and use those. All the necessary references should be ready to go. If you do, skip to step 4
+
 If you want (or, for any reason, need) to grab the references yourself:
+
+## 1. Grabbing the Game Libraries
 1. Create a folder in your project directory called `lib`. 
-2. Assuming you've installed BepInEx and have run the game modded (if not, download BepInEx [Here]())  
+2. Assuming you've installed BepInEx and have run the game modded (if not, download BepInEx [Here](https://wizard-of-legend.thunderstore.io/package/Modding_Council/BepInExPack_of_Legend/))  
 Navigate to the folder `BepInEx/core`, and copy all the files in there to your `lib` folder.
-3. Assuming you've run the game with HookGenPatcher (if not, download [Here](), install, and run the game once)  
+3. Assuming you've run the game with HookGenPatcher (if not, download [Here](https://wizard-of-legend.thunderstore.io/package/Modding_Council/HookGenPatcher/), install, and run the game once)  
 Navigate to `BepInEx/plugins/MMHOOK` folder and copy the `MMHOOK_Assembly-CSharp.dll` to your `lib` folder.
 4. Navigate to your game's executable folder. Go to `Wizard of Legend\WizardOfLegend_Data\Managed` and copy over `UnityEngine.dll` and `UnityEngine.UI.dll` to your `lib` folder.
 
 You only need one more dll to reference, but for that you're going to need to publicize
 
-### Publicizing Assembly-CSharp.dll
+## 2. Publicizing Assembly-CSharp.dll
 The reason we do this is to access the game code's private fields in our mods. This opens many doors for our mods without the need of something like reflection.
 1. Download [NStrip](https://github.com/bbepis/NStrip/releases).
 2. Download latest release and unzip.
 3. Open console command in the folder where you unzipped.
-4. Run the command `.\NStrip.exe -p -cg -cg-exclude-events -remove-readonly <FULL_PATH_TO_MANAGED_FOLDER/Assembly-CSharp.dll>`.
+4. Run the command `.\NStrip.exe -p -cg -cg-exclude-events -remove-readonly <FULL_PATH_TO_WOL_FOLDER\WizardOfLegend_Data\Managed\Assembly-CSharp.dll>`.
 5. This should spit out a new .dll with all the method bodies stripped, and fields publicized.
 6. Finally, add this new .dll to your `lib` folder.
 
-### Adding the References to Your Project
-With all the assemblies gathered, you can now add them all to your project's references
+## 3. Grab any Mod Dependencies
+If you plan on adding relics, robes, and/or arcana you'll be using [LegendAPI](https://wizard-of-legend.thunderstore.io/package/RandomlyAwesome/LegendAPI/).  
+For this, or any other mod you want to use the code of, you need to add those as references as well
+1. Find the mod on [wizard-of-legend.thunderstore.io](https://wizard-of-legend.thunderstore.io/).
+2. Manually download the latest version.
+3. Unzip the downloaded mod, find the .dll file and add it to your `lib` folder.
+
+## 4. Adding the References to Your Project
+With all the assemblies gathered, you can now add them all to your project's references:
 1. Back in Visual Studio, find the solution explorer on the right. Under your CSharp project, right click `References` and choose `Add Reference...`   
 ![image](https://github.com/WoL-Modding-Extravaganza/WoLWiki/assets/53384824/4ce1ca83-97ae-4a05-bdda-dad7eb56d96b)
 2. Navigate to your `lib` folder, and add all .dll files
@@ -48,17 +59,25 @@ For organization, I usually create a new file called `ModAccess.cs` with only th
 
 # Writing a BepInEx Plugin
 This is where basic knowledge of classes, functions, and attributes in C# will come into play. If you do not have that, it should be quite easy to get online.
-- Your CSharp Project in Visual Studio usually starts with a base class called Class1.cs.  
-- Rename this class to whatever you like, conventionally ending in `Plugin` (For example `MyCoolModPlugin`)
-- Make this class inherit from `BaseUnityPlugin`
-- Add the `BepInPlugin` attribute
+- Your CSharp Project in Visual Studio usually starts with a base class called `Class1.cs`.  
+- Rename this class and file to whatever you like, conventionally ending in `Plugin` (For example `MyCoolModPlugin`)
+- Make this class inherit from `BaseUnityPlugin` and add the `BepInPlugin` attribute like this:
+```csharp
+[BepInPlugin("CoolAuthorName.CoolModName", "Cool Mod Name", "0.1.0")]
+public class MyCoolModPlugin: BaseUnityPlugin {
 
-I am out of time and will have to put a pin in this section until later.  
-For now, you can refer to the overly commented [WolModExamplePlugin.cs](https://github.com/WoL-Modding-Extravaganza/Plugin-Example-Guide/blob/main/WolModExample/WolModExamplePlugin.cs).  
-Take a look at the `BepInPlugin Notes` and the `BaseUnityPlugin Notes` regions.
+    void Awake() {
 
-Now, for more info on writing your mods, continue to the [First Mod](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Mod-Creation:-First-Mod#the-code) guide.  
-If you'd like to create Relics (Items) or Robes (Outfits), refer to the LegendAPI page(s) on this wiki.
+    }
+}
+```
+
+# And you're done!
+Your project environment is set up to start modding.
+
+Continue to the [First Mod](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Mod-Creation:-First-Mod#baseunityplugin) guide to learn more about the `BaseUnityPlugin` you've just created, and how to take your mod further.
+
+After you've understood that, if you'd like to create Relics (Items), Robes (Outfits) or Arcana (Skills), refer to the `Custom Content` pages on this wiki.
 
 Good luck and have fun!
 
