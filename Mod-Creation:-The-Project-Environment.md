@@ -37,7 +37,8 @@ The reason we do this is to access the game code's private fields in our mods. T
 
 ## 3. Grab any Mod Dependencies
 If you plan on adding relics, robes, and/or arcana you'll be using [LegendAPI](https://wizard-of-legend.thunderstore.io/package/RandomlyAwesome/LegendAPI/).  
-For this, or any other mod you want to use the code of, you need to add those as references as well
+For this, or any other mod you want to use the code of, you need to add those as references as well  
+(Again, if you're using the [template](https://github.com/WoL-Modding-Extravaganza/Plugin-Example-Guide/tree/main/WolModExample), a LegendAPI.dll should already be there)  
 1. Find the mod on [wizard-of-legend.thunderstore.io](https://wizard-of-legend.thunderstore.io/).
 2. Manually download the latest version.
 3. Unzip the downloaded mod, find the .dll file and add it to your `lib` folder.
