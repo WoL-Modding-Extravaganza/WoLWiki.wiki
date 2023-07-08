@@ -71,13 +71,13 @@ public class MyCoolModPlugin: BaseUnityPlugin {
     }
 }
 ```
-
+This is the basis of every mod. Your mod should now work! It won't do anything, but you can build this project and Bepin should load it.  
+(if it doesn't, ping `thetimesweeper` on discord and tell him he FUCKED UP)
 # And you're done!
 Your project environment is set up to start modding.
 
-Continue to the [First Mod](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Mod-Creation:-First-Mod#baseunityplugin) guide to learn more about the `BaseUnityPlugin` you've just created, and how to take your mod further.
+Continue to the [First Mod](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Mod-Creation:-First-Mod) guide to learn more about the `BaseUnityPlugin` you've just created, and how to take your mod further.
 
 After you've understood that, if you'd like to create Relics (Items), Robes (Outfits) or Arcana (Skills), refer to the `Custom Content` pages on this wiki.
 
 Good luck and have fun!
-
