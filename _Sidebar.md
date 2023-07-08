@@ -10,4 +10,5 @@
   <summary>Custom Content</summary>
   
   - [LegendAPI](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Custom-Content:-LegendAPI)
+  - [Robes](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Custom-Content:-Robes)
 </details>
