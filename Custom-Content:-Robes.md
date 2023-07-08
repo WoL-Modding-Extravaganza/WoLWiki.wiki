@@ -112,8 +112,8 @@ Ya done.
 
 This will add your OutfitInfo to LegendAPI, and from there it'll handle the rest, adding your new Outfit to the game.
 
-<img width="560" src="https://github.com/WoL-Modding-Extravaganza/WoLWiki/assets/53384824/8ab86fdf-03ae-46a8-a0a8-b8725ba1c962" />
-<img width="420" src="https://github.com/WoL-Modding-Extravaganza/WoLWiki/assets/53384824/73ff5ddd-aede-4a2b-80d7-c2f89fd99f26" />
+<img width="420" src="https://github.com/WoL-Modding-Extravaganza/WoLWiki/assets/53384824/8ab86fdf-03ae-46a8-a0a8-b8725ba1c962" />
+<img width="320" src="https://github.com/WoL-Modding-Extravaganza/WoLWiki/assets/53384824/73ff5ddd-aede-4a2b-80d7-c2f89fd99f26" />
 
 # Not So Basics
 (to be continued)
