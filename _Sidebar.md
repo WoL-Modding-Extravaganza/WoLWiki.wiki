@@ -1,4 +1,5 @@
 # Navigate
+## Creating Mods
 <details>
   <summary>Mod Creation</summary>
   
@@ -11,4 +12,12 @@
   
   - [LegendAPI](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Custom-Content:-LegendAPI)
   - [Robes](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Custom-Content:-Robes)
+</details>
+
+## Using mods
+
+<details>
+  <summary>Using mods</summary>
+  
+  - [Installing BepInEx](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Using-mods:-Installing-BepInEx)
 </details>
