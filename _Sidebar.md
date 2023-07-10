@@ -15,4 +15,4 @@
 </details>
 
 ## Using mods
-  - [Installing BepInEx](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Using-mods:-Installing-BepInEx)
+  - [Installing BepInEx](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Using-Mods:-Installing-BepInEx)
