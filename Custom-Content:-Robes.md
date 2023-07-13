@@ -26,10 +26,10 @@ OutfitInfo coolOutfitInfo = new OutfitInfo()
 
 LegendAPI.Outfits.Register(coolOutfitInfo);
 ```
-Boom, we've just created an outfit.
+Boom, we've just created a robe.
 
 Robes are so simple, that this one snippet of code might be enough by itself for you to figure it out.  
-If you think you can handle this, go forth and create your own robes, then skip to [Not So Basics](#not-so-basics) below if you want to know about more advanced robe creation.
+If you think you can handle this, go forth and create your own robes! Then skip to [Not So Basics](#not-so-basics) below if you want to know about more advanced robe creation.
 
 # The Basics
 Let's go line by line and see what's happening.
@@ -57,8 +57,8 @@ Next is the Outfit itself:
 ## Outfit
 ```c#
     outfit = new Outfit(
-        "ModName::OutfitID", 
-        1, 
+        "ModName::OutfitID", //newID
+        1, //newColorIndex
         new List<OutfitModStat>
         {
             new OutfitModStat(OutfitModStat.OutfitModType.Health, 100, 0, 0, false),
@@ -71,13 +71,13 @@ This is pretty straightforward. We just use the game's constructor.
 Before continuing, try to do this part yourself, using only Visual Studio's intellisense. It should all be self explanatory based on the constructors' parameters.
 
 ```c#
-        "ModName::OutfitID",
+        "ModName::OutfitID", //newID
 ```
 - The internal ID of the outfit. This is what the game uses to track your outfit.
 - I recommend you preface your outfit ID with your mod name, to avoid conflicts if another mod adds a robe with the same ID
 
 ```c#
-        1,
+        1, //newColorIndex
 ```
 - Long story short, this is what color your robe is.
 - There are 32 in the base game, but for general purposes you can stick to 0-19.
@@ -123,7 +123,7 @@ Pretty self explanatory
 - Set `isUnlocked` to true if you want this robe unlocked by default. 
   - Otherwise it will be sold at Savile's shop like all the other robes.
 - Set `isLeveling` to true if you want your stat modifiers to level up like the Level robe
-  - Theoretically. I have actually never tried this so if you want let us know how it goes.
+  - That is, theoretically. I have actually never tried this so if you want let us know how it goes.
 
 ## Finally, Register your outfit
 ```c#
@@ -159,18 +159,28 @@ OutfitInfo coolerOutfit = new OutfitInfo()
         false), //isLeveling
     customDesc = (showStats) =>
     {
+        string description = "- Gives Cool Effect";
+
         if (showStats)
         {
             string statString = "+ 10 %";
-            string formattedStats= $"<color=#009999>( </color><color=#00dddd>{statString}</color><color=#009999> )</color>";
+            string formattedStats = $"<color=#009999>( </color><color=#00dddd>{statString}</color><color=#009999> )</color>";
 
-            return $"- Gives Cool Effect {formattedStats}";
+            description = $"- Gives Cool Effect {formattedStats}";
         }
-        return "- Gives Cool Effect";
+
+        return description;
     },
     customMod = (player, isEquipping, onEquip) =>
     {
-        //do fun things
+        if (isEquipping)
+        {
+            //do fun things to the current `player`
+        }
+        else
+        {
+            //undo the fun things we did with the current `player`
+        }
     },
     unlockCondition = () =>
     {
@@ -201,16 +211,123 @@ This is what tells legendAPI to look for further instruction
 ```csharp
     customDesc = (showStats) =>
     {
+        string description = "- Gives Cool Effect";
+
         if (showStats)
         {
             string statString = "+ 10 %";
-            string formattedStats= $"<color=#009999>( </color><color=#00dddd>{statString}</color><color=#009999> )</color>";
+            string formattedStats = $"<color=#009999>( </color><color=#00dddd>{statString}</color><color=#009999> )</color>";
 
-            return $"- Gives Cool Effect {formattedStats}";
+            description = $"- Gives Cool Effect {formattedStats}";
         }
-        return "- Gives Cool Effect";
+
+        return description;
     },
 ```
-Here we make use of Lambda functions, or arrow functions, or anonymous functions, or whatever they're called
+`customDesc` is of type `Func<bool, string>`. It takes in a `bool` and returns a `string` for the description.
 
-(to be continued)
+In the game there are two descriptions.  
+- One when you're just looking at the robe in menus, e.g. `"- increases max health"`  
+- One when you're looking at the robe in your inventory screen, e.g. `"- increases max health ( + 10 % )"`
+
+The `showStats` parameter is what decides this. I recommend copying what I have there for the `formattedStats` variable. It's set up to format your text in the way the stats text looks in the game.
+
+If you don't want to bother with any of this, you can simply return a string you want for the description and move on
+```csharp
+customDesc = _ => { return "- Gives Cool Effect"; }
+```
+
+___
+## Aside
+Here we have made use of lambda functions, or arrow functions, or anonymous functions, or whatever you wanna call them.  
+This is where I should probably say Learn some C#, but I'll try to explain it here. Skip past this section if you already know what these are.
+
+The variable `customDesc` is of type `Func`. Which means this variable is a function.  
+You can create a function elsewhere and plug it in, or, what we do instead, is use the lambda operator `=>` to create an anonymous function right here.  
+They look like this 
+```csharp
+(parameter1, parameter2) => {
+    //function body
+}
+```
+Imagine that this is creating a function that looks something like this
+```csharp
+void SomeFunction(bool parameter1, bool parameter2){
+    //function body
+}
+```
+In our example, `customDesc` is of type `Func<bool, string>`. This `Func` passes in one value, and returns the second value. Our anonymous function would look something like this:
+```csharp
+(boolParameter) => {
+    return "somestring"
+}
+```
+This equates to a function that would look something like
+```csharp
+
+string SomeStringFunction (bool boolParameter) => {
+    return "somestring"
+}
+```
+Somewhere in LegendAPI's code, it's going to invoke the `customDesc` variable with the proper parameters, and it's going to call our anonymous function here. This lets us have some logic behind what we return, rather than simply plugging in a variable that doesn't change.
+
+Did this help? let me (`thetimesweeper` on discord) know if it helped or not, I'm curious.  
+If not, I'm sure you can find some better resources/tutorials online about this. It takes a little getting the hang of but you got it.
+___
+
+## Custom Modification
+```csharp
+    customMod = (player, isEquipping, onEquip) =>
+    {
+        if (isEquipping)
+        {
+            //do fun things to the current `player`
+        }
+        else
+        {
+            //undo the fun things we did with the current `player`
+        }
+    },
+```
+This `customMod` variable is of type `Action<Player, bool, bool>`. It takes in three parameters and returns nothing. This is the work horse of the custom functions you want to put on your robe.
+
+This gets called by LegendAPI whenever the robe is equipped, unequipped, or updated on your character.  
+- `player` is the reference to the player that equipped or unequipped this.
+- `isEquipping` is as it sounds, true when equipping and false when unequipping the robe
+- `onEquip` is a little complicated. You can probably just ignore it.  
+  - It's always true, and the only time it's false is for level robe when an enemy is defeated. What it means when it's false is it's not being equipped or unequipped. it's simply updating stats.
+    - did that make sense? no? thought as much. again you can just ignore it
+
+What you do with this code is up to you! It's now really up to you to figure out how to do what you want to do.  
+Open up DNSpy and see how the existing robes do certain functions, see how relics do certain functions, mess with the player in any way you like!
+
+Try this example it's funny
+
+```csharp
+    customMod = (player, isEquipping, onEquip) =>
+    {
+        if (isEquipping)
+        {
+            player.transform.localScale = new UnityEngine.Vector3(2f, 2f, 2f);
+        }
+        else
+        {
+            player.transform.localScale = new UnityEngine.Vector3(1, 1, 1);
+        }
+    },
+```
+
+## Custom Unlock Condition
+```csharp
+    unlockCondition = () =>
+    {
+        return true;
+    }
+```
+`unlockCondition` is of type `Func<bool>`. It takes in nothing and returns a `bool` for whether you want the robe to be locked or unlocked.  
+- This part depends on what you want to do. In this code, check for the condition you want to lock your robe behind.  
+- Once the condition is met, it'll show up in Savile's shop like the other robes.
+
+# That should be it
+If you have any questions, head over to the [Wizard of Legend discord](https://discord.gg/wizardoflegend) (#modding-extravaganza).  
+Looking forward to seeing what you create!
