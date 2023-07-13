@@ -1,8 +1,7 @@
 # Creating a Robe (Outfit)
 If you've skipped to this page and don't know how to make a mod, [you'll want to do that first lol](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Mod-Creation:-First-Mod)
 
-For this mod, we will be using LegendAPI to streamline mod creation.
-You'll want to [add LegendAPI to your references]()
+For this mod, we will be using LegendAPI to streamline content creation. If you haven't, you'll want to [add LegendAPI to your references](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Mod-Creation:-The-Project-Environment#3-grab-any-mod-dependencies)
 
 ## Let's start with an example:
 ```csharp
@@ -10,27 +9,31 @@ OutfitInfo coolOutfitInfo = new OutfitInfo()
 {
     name = "Cool Guy",
     outfit = new Outfit(
-        "ModName::OutfitID", 
-        1, 
+        "ModName::OutfitID", //newID
+        1, //newColorIndex
         new List<OutfitModStat>
         {
-            new OutfitModStat(OutfitModStat.OutfitModType.Health,100,0,0,false),
+            new OutfitModStat(OutfitModStat.OutfitModType.Health,
+                              100, //addValue
+                              0, //multiValue
+                              0, //override value
+                              false), //bool value
             // more OutfitModStats here
         })
 };
 
-Outfits.Register(coolOutfitInfo);
+LegendAPI.Outfits.Register(coolOutfitInfo);
 ```
 Boom, we've just created an outfit.
 
-Robes are so simple, that this one snippet of code might be enough by itself to show you what's happening.
+Robes are so simple, that this one snippet of code might be enough by itself for you to figure it out.  
+If you think you can handle this, go forth and create your own robes, and skip to [Not So Basics](#not-so-basics) below for more advanced robe creation.
 
-If you think you can handle this, skip to [Not So Basics](#not-so-basics) below for more in-depth robe creation.
-
-Let's go line by line and see what's happening.
 # The Basics
-## The OutfitInfo
-We start by defining a new`OutfitInfo`:
+Let's go line by line and see what's happening.
+
+## OutfitInfo
+We start by defining a new `OutfitInfo`:
 ```c#
 OutfitInfo coolOutfitInfo = new OutfitInfo()
 ```
@@ -48,14 +51,15 @@ Next is the Outfit itself:
     outfit = new Outfit(
 ```
 - This is the actual outfit using the `Outfit` class from the game
-## The Outfit
+
+## Outfit
 ```c#
     outfit = new Outfit(
         "ModName::OutfitID", 
         1, 
         new List<OutfitModStat>
         {
-            new OutfitModStat(OutfitModStat.OutfitModType.Health,100,0,0,false),
+            new OutfitModStat(OutfitModStat.OutfitModType.Health, 100, 0, 0, false),
             // more OutfitModStats here
         }) 
 ```
@@ -63,9 +67,10 @@ This is pretty straightforward. We just use the game's constructor.
 Before continuing, try to do this part yourself, using only Visual Studio's intellisense. It should all be self explanatory based on the constructors' parameters.
 
 ```c#
-        "ModName::OutfitID", 
+        "ModName::OutfitID",
 ```
 - The internal ID of the outfit. This is what the game uses to track your outfit.
+- I recommend you preface your outfit ID with your mod name, to avoid conflicts if another mod adds a robe with the same ID
 
 ```c#
         1,
@@ -74,7 +79,7 @@ Before continuing, try to do this part yourself, using only Visual Studio's inte
 - There are 32 in the base game, but for general purposes you can stick to 0-19.
 - *Yes, it is possible to add custom palettes, but it's not part of LegendAPI, and is more complex.*
 
-## The OutfitModStats
+## OutfitModStats
 ```c#
         new List<OutfitModStat>
         {
