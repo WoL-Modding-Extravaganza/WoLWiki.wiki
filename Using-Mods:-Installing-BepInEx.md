@@ -7,7 +7,7 @@ It's what makes modding possible
 ![image](https://github.com/WoL-Modding-Extravaganza/WoLWiki/assets/53384824/3ae53a85-d59c-47ff-bd64-4c02d0b3ff5f)  
 Keep this window open
 3. Navigate to the Wizard of Legend game files
-   i. Find Wizard of Legend in your steam library
+   1. Find Wizard of Legend in your steam library
    2. Right click > properties > Installed Files > Browse...
    3. The Wizard of Legend game files should open up
 4. To install bepin, drag the 3 items from the .zip into the Wizard of Legend folder  
