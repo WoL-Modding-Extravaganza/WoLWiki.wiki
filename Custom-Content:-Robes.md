@@ -109,7 +109,7 @@ new OutfitModStat(OutfitModStat.OutfitModType.Damage, 0, 0.1f, 0, false),
   - Modifying `OutfitModStat.OutfitModType.Damage`, setting `multiValue` to `0.1f`.
   - Think of your `multiValue` as a percentage modifier. So this would increase your damage by 10%.
 ```c#
-new OutfitModStat(OutfitModStat.OutfitModType.Cooldown,0,-0.2f,0,false),
+new OutfitModStat(OutfitModStat.OutfitModType.Cooldown, 0, -0.2f, 0, false),
 ```
   - This will *reduce* cooldowns by 20%.
 
@@ -151,7 +151,7 @@ OutfitInfo coolerOutfit = new OutfitInfo()
         1, //newColorIndex
         new List<OutfitModStat>
         {
-            new OutfitModStat(OutfitModStat.OutfitModType.Health,100,0,0,false),
+            new OutfitModStat(OutfitModStat.OutfitModType.Health, 100, 0, 0, false),
             new OutfitModStat(LegendAPI.Outfits.CustomModType, 0, 0, 0, true),
             // more OutfitModStats here
         },
@@ -197,7 +197,7 @@ Everything up to the outfit is the same. We'll note an important change here:
         1, //newColorIndex
         new List<OutfitModStat>
         {
-            new OutfitModStat(OutfitModStat.OutfitModType.Health,100,0,0,false),
+            new OutfitModStat(OutfitModStat.OutfitModType.Health, 100, 0, 0, false),
             new OutfitModStat(LegendAPI.Outfits.CustomModType, 0, 0, 0, true),
             // more OutfitModStats here
         },
@@ -209,13 +209,14 @@ This is what tells legendAPI to look for further instruction
 
 ## Custom Description
 ```csharp
-    customDesc = (showStats) =>
+    customDesc = (bool showStats, OutfitModStat modStat) =>
     {
         string description = "- Gives Cool Effect";
 
         if (showStats)
         {
-            string statString = "+ 10 %";
+            float statValue = modStat.multiModifier.modValue * 100;
+            string statString = $"+ {statValue} %";
             string formattedStats = $"<color=#009999>( </color><color=#00dddd>{statString}</color><color=#009999> )</color>";
 
             description = $"- Gives Cool Effect {formattedStats}";
@@ -224,17 +225,18 @@ This is what tells legendAPI to look for further instruction
         return description;
     },
 ```
-`customDesc` is of type `Func<bool, string>`. It takes in a `bool` and returns a `string` for the description.
+`customDesc` is of type `Func<bool, string>`. It takes in a `bool` and `OutfitModStat` and returns a `string` for the description.
 
 In the game there are two descriptions.  
 - One when you're just looking at the robe in menus, e.g. `"- increases max health"`  
 - One when you're looking at the robe in your inventory screen, e.g. `"- increases max health ( + 10 % )"`
 
-The `showStats` parameter is what decides this. I recommend copying what I have there for the `formattedStats` variable. It's set up to format your text in the way the stats text looks in the game.
+The `showStats` parameter is what decides this. I recommend copying what I have there for the `formattedStats` variable. It's set up to format your text in the way the stats text looks in the game.  
+The `modStat` parameter is your custom `OutfitModStat` that you passed in [above](#custom-outfitmodstat). When you upgrade your cloak with savile, he will increase the stats of this `OutfitModStat` by x1.5, so we grab this value to get the right stat for our description.
 
 If you don't want to bother with any of this, you can simply return a string you want for the description and move on
 ```csharp
-customDesc = _ => { return "- Gives Cool Effect"; }
+customDesc = (showStats, modStat) => { return "- Gives Cool Effect"; }
 ```
 
 ___
@@ -244,28 +246,31 @@ This is where I should probably say Learn some C#, but I'll try to explain it he
 
 The variable `customDesc` is of type `Func`. Which means this variable is a function.  
 You can create a function elsewhere and plug it in, or, what we do instead, is use the lambda operator `=>` to create an anonymous function right here.  
-They look like this 
+They look like this:
 ```csharp
 (parameter1, parameter2) => {
     //function body
 }
 ```
-Imagine that this is creating a function that looks something like this
+You specify your parameter names in parenthesis then use the `=>` operator and follow with the code block of your function.  
+ The types of these parameters will be inferred based on the `func<>` or `action<>` you're using.
+
+Imagine that this is creating a function that looks something like this:
 ```csharp
 void SomeFunction(bool parameter1, bool parameter2){
     //function body
 }
 ```
-In our example, `customDesc` is of type `Func<bool, string>`. This `Func` passes in one value, and returns the second value. Our anonymous function would look something like this:
+In our example, `customDesc` is of type `Func<bool, OuftitModStat, string>`. This `Func` passes in the first two values, and returns the last value. Our anonymous function would look something like this:
 ```csharp
-(boolParameter) => {
+(parameter1, parameter2) => {
     return "somestring"
 }
 ```
 This equates to a function that would look something like
 ```csharp
 
-string SomeStringFunction (bool boolParameter) => {
+string SomeStringFunction (bool parameter1, OutfitModStat parameter2) {
     return "somestring"
 }
 ```
@@ -277,7 +282,7 @@ ___
 
 ## Custom Modification
 ```csharp
-    customMod = (player, isEquipping, onEquip) =>
+    customMod = (Player player, bool isEquipping, bool onEquip, OutfitModStat outfitModStat) =>
     {
         if (isEquipping)
         {
@@ -296,7 +301,7 @@ This gets called by LegendAPI whenever the robe is equipped, unequipped, or upda
 - `isEquipping` is as it sounds, true when equipping and false when unequipping the robe
 - `onEquip` is a little complicated. You can probably just ignore it.  
   - It's always true, and the only time it's false is for level robe when an enemy is defeated. What it means when it's false is it's not being equipped or unequipped. it's simply updating stats.
-    - did that make sense? no? thought as much. again you can just ignore it
+    - did that make sense? no? thought as much. Again you can just ignore it
 
 What you do with this code is up to you! It's now really up to you to figure out how to do what you want to do.  
 Open up DNSpy and see how the existing robes do certain functions, see how relics do certain functions, mess with the player in any way you like!
@@ -304,11 +309,12 @@ Open up DNSpy and see how the existing robes do certain functions, see how relic
 Try this example it's funny
 
 ```csharp
-    customMod = (player, isEquipping, onEquip) =>
+    customMod = (Player player, bool isEquipping, bool onEquip, OutfitModStat outfitModStat) =>
     {
         if (isEquipping)
         {
-            player.transform.localScale = new UnityEngine.Vector3(2f, 2f, 2f);
+            float scaleValue = outfitModStat.overrideModifier.modValue;
+            player.transform.localScale = new UnityEngine.Vector3(scaleValue, scaleValue, scaleValue);
         }
         else
         {
