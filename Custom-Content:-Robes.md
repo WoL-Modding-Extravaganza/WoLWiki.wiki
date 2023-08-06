@@ -19,7 +19,7 @@ OutfitInfo coolOutfitInfo = new OutfitInfo()
                               0, //override value
                               false), //bool value
             // more OutfitModStats here
-        }
+        },
         false, //isUnlocked
         false) //isLeveling
 };
