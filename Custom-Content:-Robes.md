@@ -63,7 +63,7 @@ Next is the Outfit itself:
         {
             new OutfitModStat(OutfitModStat.OutfitModType.Health, 100, 0, 0, false),
             // more OutfitModStats here
-        }
+        },
         false, //isUnlocked
         false) //isLeveling
 ```
