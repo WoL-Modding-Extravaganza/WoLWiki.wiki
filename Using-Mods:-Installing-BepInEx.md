@@ -12,13 +12,15 @@ Keep this window open
    3. The Wizard of Legend game files should open up
 4. To install bepin, drag the 3 items from the .zip into the Wizard of Legend folder  
 ![image](https://github.com/WoL-Modding-Extravaganza/WoLWiki/assets/53384824/12ece79a-b142-458d-8711-2b47314384dd)
+5. Run the game. If all is well, a BepInEx console should pop up.  
+It'll look something like this, depending on the mods installed:  
+![image](https://github.com/WoL-Modding-Extravaganza/WoLWiki/assets/53384824/4c740b5b-61f6-4f64-906a-481171465aff)
 
 Now, bepin is installed. But for most mods to work, you'll also need HookGenPatcher
 
 ## HookGenPatcher
 Most mods you see will rely on it.
 
-(You don't need to know this. Skip to the steps :P)  
 In short, HookGenPatcher generates a file that mod developers use to make modding easier and more powerful. 
 
 1. Download here: https://wizard-of-legend.thunderstore.io/package/Modding_Council/HookGenPatcher/
@@ -33,9 +35,7 @@ You're ready to start modding!
 ## Installing Mods
 - Head on over to https://wizard-of-legend.thunderstore.io/ and download any mods you like.  
 - For the most part, installing mods will be as simple as downloading them, grabbing a .dll file and putting it in the `plugins` folder.
-- Once you've done this, simply run the game. A BepInEx console should pop up.  
-It'll look something like this, depending on the mods installed:  
-![image](https://github.com/WoL-Modding-Extravaganza/WoLWiki/assets/53384824/4c740b5b-61f6-4f64-906a-481171465aff)
+- Once you've done this, simply run the game. 
 
 ## Halp
 *My mod(s) isn't working!*
