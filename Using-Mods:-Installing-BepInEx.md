@@ -1,3 +1,9 @@
+# R2modman
+The best way to install BepInEx and all your mods is to use R2modman or Thunderstore Mod Manager  
+Download R2modman here https://thunderstore.io/package/ebkr/r2modman/, click the `Manual Download` button and you're good to go.
+
+If you for some reason need to install BepInEx manually, here's how, but again, it's recommended you use a mod manager.
+
 # BepInEx is a Mod Loader for Unity Games
 It's what makes modding possible
 
