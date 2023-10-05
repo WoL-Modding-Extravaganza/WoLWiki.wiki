@@ -4,6 +4,7 @@ The very basics.
 
 - Wizard of Legend
 - [Visual Studio Community](https://visualstudio.microsoft.com/thank-you-downloading-visual-studio/?sku=Community&rel=16)
+  - when you install, make sure you have the .net 3.5 component
 - Any knowledge of c# (or even just willingness to learn)
 
 # Building the mod
