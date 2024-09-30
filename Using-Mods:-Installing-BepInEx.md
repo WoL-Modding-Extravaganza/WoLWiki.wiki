@@ -40,7 +40,7 @@ You're ready to start modding!
 
 ## Installing Mods
 - Head on over to https://wizard-of-legend.thunderstore.io/ and download any mods you like.  
-- For the most part, installing mods will be as simple as downloading them, grabbing a .dll file and putting it in the `plugins` folder.
+- For the most part, installing mods will be as simple as downloading them, and extracting the whole folder into the `plugins` folder.
 - Once you've done this, simply run the game. 
 
 ## Halp
