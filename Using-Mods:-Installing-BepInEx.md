@@ -6,9 +6,9 @@ Download R2modman here https://thunderstore.io/package/ebkr/r2modman/, click the
 _**Warning: there have been reports of save data loss for modding on Epic Games. back up your save data before modding**_
 
 The Epic Games Store version is currently not set up with R2Modman. You'll have to install manually as outlined in the next section, with these changes
-- Use the latest version of BepInEx. [Download here](https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.2/BepInEx_win_x64_5.4.23.2.zip): 
-- The BepInEx console will not pop up. After running the game for the first time, check the BepInEx folder to see if it has generated its sub-folders, and/or simply check if your installed mods are working. have fun!
-- when you download hookgenpatcher, rename these files from .exe to .dll  
+- Step 1: Use the latest version of BepInEx. [Download here](https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.2/BepInEx_win_x64_5.4.23.2.zip): 
+- Step 5: The BepInEx console will not pop up. After running the game for the first time, check the BepInEx folder to see if it has generated its sub-folders, and/or simply check if your installed mods are working. have fun!
+- HookGenPatcher: when you download hookgenpatcher, rename these files from .exe to .dll  
 ![image](https://github.com/user-attachments/assets/c5c6b4f3-f811-4d07-8a71-fe1b4becc9ac)
   - I feel like that shouldn't work but it does work
 
