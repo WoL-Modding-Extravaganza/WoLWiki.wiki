@@ -3,8 +3,8 @@ The best way to install BepInEx and all your mods is to use R2modman or Thunders
 Download R2modman here https://thunderstore.io/package/ebkr/r2modman/, click the `Manual Download` button and you're good to go.
 
 # Epic Games
-## Warning
-- there have been reports of save data loss for modding on Epic Games. back up your save data before modding
+_**Warning: there have been reports of save data loss for modding on Epic Games. back up your save data before modding**_
+
 The Epic Games Store version is currently not set up with R2Modman. You'll have to install manually as outlined in the next section, with these changes
 - Use the latest version of BepInEx. [Download here](https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.2/BepInEx_win_x64_5.4.23.2.zip): 
 - The BepInEx console will not pop up. After running the game for the first time, check the BepInEx folder to see if it has generated its sub-folders, and/or simply check if your installed mods are working. have fun!
