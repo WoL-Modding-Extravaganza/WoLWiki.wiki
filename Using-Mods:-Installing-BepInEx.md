@@ -6,7 +6,7 @@ Download R2modman here https://thunderstore.io/package/ebkr/r2modman/, click the
 _**Warning: there have been reports of save data loss for modding on Epic Games. back up your save data before modding**_
 
 The Epic Games Store version is currently not set up with R2Modman. You'll have to install manually as outlined in the next section, with these changes
-- Step 1: Use the latest version of BepInEx. [Download here](https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.2/BepInEx_win_x64_5.4.23.2.zip): 
+- Step 1: Use a newer version of BepInEx instead. [Download here](https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.2/BepInEx_win_x64_5.4.23.2.zip): 
 - Step 5: The BepInEx console will not pop up. After running the game for the first time, check the BepInEx folder to see if it has generated its sub-folders, and/or simply check if your installed mods are working. have fun!
 - HookGenPatcher: when you download hookgenpatcher, rename these files from .exe to .dll  
 ![image](https://github.com/user-attachments/assets/c5c6b4f3-f811-4d07-8a71-fe1b4becc9ac)
@@ -15,7 +15,8 @@ The Epic Games Store version is currently not set up with R2Modman. You'll have 
 # Manual Installation:
 Again, it's recommended to use the mod manager if you can
 
-1. Download here: https://wizard-of-legend.thunderstore.io/package/Modding_Council/BepInExPack_of_Legend/
+1. Download our specific version of BepInEx here: https://wizard-of-legend.thunderstore.io/package/Modding_Council/BepInExPack_of_Legend/
+   - if you are on the Epic Games version, you need a different version. download from step 1 in the Epic Games section above
 2. Double-click or extract the zip, and open the `BepInExPack_of_Legend` folder. You'll see these 3 items:  
 ![image](https://github.com/WoL-Modding-Extravaganza/WoLWiki/assets/53384824/3ae53a85-d59c-47ff-bd64-4c02d0b3ff5f)  
 Keep this window open
