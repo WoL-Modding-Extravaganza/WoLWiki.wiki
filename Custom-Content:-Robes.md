@@ -81,7 +81,9 @@ Before continuing, try to do this part yourself, using only Visual Studio's inte
 ```
 - Long story short, this is what color your robe is.
 - There are 32 in the base game, but for general purposes you can stick to 0-19.
-- *Yes, it is possible to add custom palettes, but it's not part of LegendAPI, and is more complex.*
+- If you want to create your own custom palette, you can use this website to create your own robe https://tailoroflegend.epizy.com/?i=1
+  - Then [add a dependency](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Mod-Creation:-The-Project-Environment#3-grab-any-mod-dependencies) to this mod: https://thunderstore.io/c/wizard-of-legend/p/TheTimesweeper/CustomPalettes/
+  - Then, as described on that page, use one of its functions to add your palette image
 
 ## OutfitModStats
 ```c#
