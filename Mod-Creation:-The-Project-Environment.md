@@ -74,7 +74,7 @@ public class MyCoolModPlugin: BaseUnityPlugin
 }
 ```
 This is the basis of every mod. Your mod should now work! It won't do anything, but you can build this project and Bepin should load it.  
-(if it doesn't, ping `thetimesweeper` on discord and tell him he FUCKED UP)
+(if it doesn't, ping `thetimesweeper` on discord and tell him this guide is WRONG)
 # And you're done!
 Your project environment is set up to start modding.
 
