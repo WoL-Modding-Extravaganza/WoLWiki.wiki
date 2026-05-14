@@ -8,4 +8,4 @@ With it, you can easily create custom
 
 Check out the mod and its documentation here [here](https://github.com/yekoc/LegendAPI/).
 
-A tutorial on custom Relics and Robes can be found [here](https://github.com/7trail/LegendAPI-Tutorial)
+Another community tutorial on custom Relics and Robes can be found [here](https://github.com/7trail/LegendAPI-Tutorial)
