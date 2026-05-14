@@ -1,5 +1,5 @@
 # Creating a Robe (Outfit)
-If you've skipped to this page and don't know how to make a mod, [you'll want to do that first lol](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Mod-Creation:-First-Mod)
+If you've skipped to this page and don't know how to make a mod, [you'll want to learn that first lol](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Mod-Creation:-First-Mod)
 
 For this mod, we will be using LegendAPI to streamline content creation. If you haven't, you'll want to [add LegendAPI to your references](https://github.com/WoL-Modding-Extravaganza/WoLWiki/wiki/Mod-Creation:-The-Project-Environment#3-grab-any-mod-dependencies)
 
@@ -32,6 +32,7 @@ Robes are so simple, that this one snippet of code might be enough by itself for
 If you think you can handle this, go forth and create your own robes! Then skip to [Not So Basics](#not-so-basics) below if you want to know about more advanced robe creation.
 
 # The Basics
+Again, I recommend trying to just copy paste and mess with the above to learn yourself, and come back if you get stuck.  
 Let's go line by line and see what's happening.
 
 ## OutfitInfo
