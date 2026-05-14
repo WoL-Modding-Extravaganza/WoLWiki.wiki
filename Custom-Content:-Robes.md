@@ -68,7 +68,7 @@ Next is the Outfit itself:
         false) //isLeveling
 ```
 This is pretty straightforward. We just use the game's constructor.  
-Before continuing, try to do this part yourself, using only Visual Studio's intellisense. It should all be self explanatory based on the constructors' parameters.
+Before continuing, try to do this part yourself, using only Visual Studio's code autocomplete to explore. It should all be self explanatory based on the constructors' parameters.
 
 ```c#
         "ModName::OutfitID", //newID
