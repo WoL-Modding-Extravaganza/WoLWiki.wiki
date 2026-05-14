@@ -52,7 +52,7 @@ Let's go through this line by line and see what's happening.
 ```
 - `[BepInPlugin]`
   - This is an attribute that bepin will use to load our mod into the game
-  - if you don't know what an attribute is, now's the time to learn some C#
+  - if you don't know what an attribute is, don't worry about it. Just know this thing in brackets is what bepin is looking for to load our mod
 - `"CoolAuthorName.CoolModName"`
   - This is the identifier for your mod.
   - This one simply follows the convention of `"AuthorName.YourModName"`.
